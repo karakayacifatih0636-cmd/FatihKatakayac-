@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessiz Sıra Projesi - 7. Sınıf Teknoloji Tasarım</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f1ea;
+            color: #2b2b2b;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .sayfa {
+            max-width: 780px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 2px solid #333;
+            padding: 22px;
+            box-shadow: 5px 5px 0px #333;
+        }
+
+        header {
+            border-bottom: 2px dashed #666;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 26px;
+            color: #1f4e5f;
+        }
+
+        .alt-yazi {
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Butonlar ve Animasyonlar */
+        .menu {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            background-color: #e6e2d8;
+            color: #222;
+            border: 2px solid #333;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            background-color: #ffd166;
+            transform: translateY(-2px) rotate(-1deg);
+            box-shadow: 2px 3px 0px #333;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0px 0px 0px #333;
+        }
+
+        .btn.aktif {
+            background-color: #1f4e5f;
+            color: #fff;
+        }
+
+        /* İçerik kutuları */
+        .bolum {
+            display: none;
+            padding: 12px;
+            border: 1px solid #bbb;
+            background-color: #fafafa;
+            margin-top: 8px;
+        }
+
+        .bolum.goster {
+            display: block;
+            animation: acilis 0.25s ease-out;
+        }
+
+        @keyframes acilis {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-top: 0;
+            color: #1f4e5f;
+            border-left: 4px solid #ffd166;
+            padding-left: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .not-kutu {
+            background-color: #fff8dc;
+            border: 1px dashed #8a6d3b;
+            padding: 10px;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+
+        /* Küçük etkileşimli test butonu */
+        .durum-btn {
+            background-color: #d9534f;
+            color: white;
+            border: 2px solid #222;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .durum-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .durum-btn.kilitli {
+            background-color: #3c8d40;
+        }
+
+        .kutu-bilgi {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 22px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sayfa">
+    <header>
+        <h1>Sessiz Sıra - Tırtıklı Tekerlek Fikri</h1>
+        <div class="alt-yazi">7. Sınıf Teknoloji ve Tasarım Dersi | Günlük Yaşamda Karşılaşılan Sorunlar</div>
+    </header>
+
+    <div class="menu">
+        <button class="btn aktif" onclick="sekmeAc('sorun', this)">1. Sorunumuz Ne?</button>
+        <button class="btn" onclick="sekmeAc('ekstra', this)">2. Ek Sorunlar</button>
+        <button class="btn" onclick="sekmeAc('cozum', this)">3. Çözüm Fikri</button>
+        <button class="btn" onclick="sekmeAc('deneme', this)">4. Kilit Testi</button>
+    </div>
+
+    <!-- 1. Sekme -->
+    <div id="sorun" class="bolum goster">
+        <h2>Sorunun Tanımı</h2>
+        <p>Sınıfta grup çalışması yaparken veya sınav düzenine geçerken sıraları yerinden oynatmamız gerekiyor. Sıraların altında tekerlek olmadığı için mecbur ittiriyoruz.</p>
+        <p>İttirince hem çok fazla gürültü çıkıyor hem de sıra ağır olduğu için zorlanıyoruz. Bir de altındaki demirler yerleri çiziyor.</p>
+        <div class="not-kutu">
+            <b>Kısaca amaç:</b> Sırayı hem sessizce kaydırabilmek hem de yazı yazarken yerinden oynamamasını sağlamak.
+        </div>
+    </div>
+
+    <!-- 2. Sekme -->
+    <div id="ekstra" class="bolum">
+        <h2>Bununla Alakalı Diğer Sorunlar</h2>
+        <ul>
+            <li><b>Gürültü:</b> Metal ayaklar fayansa sürtünce diğer sınıflara bile ses gidiyor, dikkat dağılıyor.</li>
+            <li><b>Zemin çizilmesi:</b> Sürekli itmekten sınıfın yerlerinde siyah çizgiler ve izler oluşuyor.</li>
+            <li><b>Yazı yazarken oynama:</b> Düz tekerlek taksak bu sefer yazı yazarken sıra kayar, yazı bozulur.</li>
+            <li><b>Ağırlık:</b> Sırayı kaldırarak taşımak kolları yoruyor.</li>
+            <li><b>Sıkışma:</b> Sıralar yan yana dururken düz ittiğimizde köşelere takılıyor.</li>
+        </ul>
+    </div>
+
+    <!-- 3. Sekme -->
+    <div id="cozum" class="bolum">
+        <h2>Çözüm: Tırtıklı ve Frenli Tekerlek</h2>
+        <p>Sıraların dört ayağının altına küçük, yüzeyi <b>tırtıklı tekerlekler</b> eklenebilir.</p>
+        <ul>
+            <li>Tırtıklı/kauçuk yüzey sayesinde zemin çizilmez ve ses azalır.</li>
+            <li>Tekerleklerin yanına küçük bir fren mandalı konursa yazı yazarken sıra sabit kalır.</li>
+            <li>Sadece düzen değiştirirken kilidi açıp rahatça ittirebiliriz.</li>
+        </ul>
+        <p><i>Not: Makette bunları karton, şişe kapağı ve pipetle göstereceğiz.</i></p>
+    </div>
+
+    <!-- 4. Sekme -->
+    <div id="deneme" class="bolum">
+        <h2>Küçük Kilit Denemesi</h2>
+        <p>Tekerleğin nasıl çalıştığını göstermek için alttaki butona basabilirsin:</p>
+        
+        <button id="kilitBtn" class="durum-btn" onclick="kilitDegistir()">
+            DURUM: TEKERLEK SERBEST (Hareket Edebilir)
+        </button>
+        
+        <div id="sonucYazi" class="kutu-bilgi">
+            Sıra şu an rahatça itilebilir, ses çıkarmaz.
+        </div>
+    </div>
+
+    <footer>
+        Hazırlayan: Fatih KARAKAYACI - 7/C | 2026
+    </footer>
+</div>
+
+<script>
+    function sekmeAc(id, buton) {
+        var bolumler = document.getElementsByClassName("bolum");
+        for (var i = 0; i < bolumler.length; i++) {
+            bolumler[i].classList.remove("goster");
+        }
+
+        var butonlar = document.getElementsByClassName("btn");
+        for (var i = 0; i < butonlar.length; i++) {
+            butonlar[i].classList.remove("aktif");
+        }
+
+        document.getElementById(id).classList.add("goster");
+        buton.classList.add("aktif");
+    }
+
+    var kilitliMi = false;
+    function kilitDegistir() {
+        var btn = document.getElementById("kilitBtn");
+        var yazi = document.getElementById("sonucYazi");
+
+        kilitliMi = !kilitliMi;
+
+        if (kilitliMi) {
+            btn.classList.add("kilitli");
+            btn.innerHTML = "DURUM: TIRTIKLI FREN KİLİTLİ (Sabit)";
+            yazi.innerHTML = "Tekerlek kilitlendi! Artık yazı yazarken sıra kaymaz.";
+        } else {
+            btn.classList.remove("kilitli");
+            btn.innerHTML = "DURUM: TEKERLEK SERBEST (Hareket Edebilir)";
+            yazi.innerHTML = "Sıra şu an rahatça itilebilir, ses çıkarmaz.";
+        }
+    }
+</script>
+
+</body>
+</html>
