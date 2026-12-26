@@ -143,33 +143,6 @@
             font-size: 14px;
         }
 
-        /* Küçük etkileşimli test butonu */
-        .durum-btn {
-            background-color: #d9534f;
-            color: white;
-            border: 2px solid #222;
-            padding: 10px 16px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .durum-btn:hover {
-            transform: scale(1.03);
-        }
-
-        .durum-btn.kilitli {
-            background-color: #3c8d40;
-        }
-
-        .kutu-bilgi {
-            margin-top: 10px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
         footer {
             margin-top: 22px;
             padding-top: 10px;
@@ -192,7 +165,6 @@
         <button class="btn aktif" onclick="sekmeAc('sorun', this)">1. Sorunumuz Ne?</button>
         <button class="btn" onclick="sekmeAc('ekstra', this)">2. Ek Sorunlar</button>
         <button class="btn" onclick="sekmeAc('cozum', this)">3. Çözüm Fikri</button>
-        <button class="btn" onclick="sekmeAc('deneme', this)">4. Kilit Testi</button>
     </div>
 
     <!-- 1. Sekme -->
@@ -281,20 +253,6 @@
         <p><i>Not: Makette bunları karton, şişe kapağı ve pipetle göstereceğiz.</i></p>
     </div>
 
-    <!-- 4. Sekme -->
-    <div id="deneme" class="bolum">
-        <h2>Küçük Kilit Denemesi</h2>
-        <p>Tekerleğin nasıl çalıştığını göstermek için alttaki butona basabilirsin:</p>
-        
-        <button id="kilitBtn" class="durum-btn" onclick="kilitDegistir()">
-            DURUM: TEKERLEK SERBEST (Hareket Edebilir)
-        </button>
-        
-        <div id="sonucYazi" class="kutu-bilgi">
-            Sıra şu an rahatça itilebilir, ses çıkarmaz.
-        </div>
-    </div>
-
     <footer>
         Hazırlayan: Fatih KARAKAYACI - 7/C | 2026
     </footer>
@@ -314,24 +272,6 @@
 
         document.getElementById(id).classList.add("goster");
         buton.classList.add("aktif");
-    }
-
-    var kilitliMi = false;
-    function kilitDegistir() {
-        var btn = document.getElementById("kilitBtn");
-        var yazi = document.getElementById("sonucYazi");
-
-        kilitliMi = !kilitliMi;
-
-        if (kilitliMi) {
-            btn.classList.add("kilitli");
-            btn.innerHTML = "DURUM: TIRTIKLI FREN KİLİTLİ (Sabit)";
-            yazi.innerHTML = "Tekerlek kilitlendi! Artık yazı yazarken sıra kaymaz.";
-        } else {
-            btn.classList.remove("kilitli");
-            btn.innerHTML = "DURUM: TEKERLEK SERBEST (Hareket Edebilir)";
-            yazi.innerHTML = "Sıra şu an rahatça itilebilir, ses çıkarmaz.";
-        }
     }
 </script>
 
