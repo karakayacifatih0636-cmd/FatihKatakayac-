@@ -10,7 +10,7 @@
             background-color: #f4f1ea;
             color: #2b2b2b;
             margin: 0;
-            padding: 20px;
+            padding: 16px;
             line-height: 1.5;
         }
 
@@ -19,7 +19,7 @@
             margin: 0 auto;
             background-color: #fff;
             border: 2px solid #333;
-            padding: 22px;
+            padding: 20px;
             box-shadow: 5px 5px 0px #333;
         }
 
@@ -31,7 +31,7 @@
 
         h1 {
             margin: 0 0 6px 0;
-            font-size: 26px;
+            font-size: 25px;
             color: #1f4e5f;
         }
 
@@ -110,6 +110,31 @@
             margin-bottom: 6px;
         }
 
+        .gorsel-kutu {
+            margin: 14px 0;
+            border: 2px solid #333;
+            background-color: #efece4;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .gorsel-kutu svg {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #aaa;
+            background-color: #fbfaf7;
+        }
+
+        .gorsel-alti {
+            font-size: 12px;
+            color: #555;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
         .not-kutu {
             background-color: #fff8dc;
             border: 1px dashed #8a6d3b;
@@ -132,7 +157,7 @@
         }
 
         .durum-btn:hover {
-            transform: scale(1.04);
+            transform: scale(1.03);
         }
 
         .durum-btn.kilitli {
@@ -175,6 +200,31 @@
         <h2>Sorunun Tanımı</h2>
         <p>Sınıfta grup çalışması yaparken veya sınav düzenine geçerken sıraları yerinden oynatmamız gerekiyor. Sıraların altında tekerlek olmadığı için mecbur ittiriyoruz.</p>
         <p>İttirince hem çok fazla gürültü çıkıyor hem de sıra ağır olduğu için zorlanıyoruz. Bir de altındaki demirler yerleri çiziyor.</p>
+
+        <div class="gorsel-kutu">
+            <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+                <!-- Zemin -->
+                <rect x="0" y="165" width="560" height="45" fill="#dcd6c8" />
+                <line x1="0" y1="165" x2="560" y2="165" stroke="#2b2b2b" stroke-width="2.5" />
+                <!-- Sürtünme çizgileri ve ses dalgaları -->
+                <line x1="120" y1="173" x2="265" y2="173" stroke="#8b2626" stroke-width="2" stroke-dasharray="6,4" />
+                <line x1="145" y1="181" x2="255" y2="181" stroke="#8b2626" stroke-width="1.5" stroke-dasharray="4,5" />
+                <path d="M295 110 Q312 125 295 140" fill="none" stroke="#c0392b" stroke-width="2" />
+                <path d="M306 102 Q328 125 306 148" fill="none" stroke="#c0392b" stroke-width="2" />
+                <!-- Sıra (basit sınıf sırası) -->
+                <polygon points="150,72 285,72 265,92 130,92" fill="#c9975b" stroke="#2b2b2b" stroke-width="2" />
+                <rect x="148" y="92" width="12" height="73" fill="#5c6770" stroke="#2b2b2b" stroke-width="2" />
+                <rect x="252" y="92" width="12" height="73" fill="#5c6770" stroke="#2b2b2b" stroke-width="2" />
+                <line x1="154" y1="128" x2="258" y2="128" stroke="#5c6770" stroke-width="4" />
+                <!-- İtme oku -->
+                <line x1="65" y1="115" x2="122" y2="115" stroke="#1f4e5f" stroke-width="3" />
+                <polygon points="122,109 135,115 122,121" fill="#1f4e5f" />
+                <text x="42" y="102" font-size="13" font-family="Arial" fill="#1f4e5f" font-weight="bold">İtme</text>
+                <text x="335" y="128" font-size="13" font-family="Arial" fill="#c0392b" font-weight="bold">Gürültü + Çizik</text>
+            </svg>
+            <div class="gorsel-alti">Sıranın sürüklenirken zeminle sürtünmesi ve ses/iz oluşturması (taslak çizim)</div>
+        </div>
+
         <div class="not-kutu">
             <b>Kısaca amaç:</b> Sırayı hem sessizce kaydırabilmek hem de yazı yazarken yerinden oynamamasını sağlamak.
         </div>
@@ -201,6 +251,33 @@
             <li>Tekerleklerin yanına küçük bir fren mandalı konursa yazı yazarken sıra sabit kalır.</li>
             <li>Sadece düzen değiştirirken kilidi açıp rahatça ittirebiliriz.</li>
         </ul>
+
+        <div class="gorsel-kutu">
+            <svg viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg">
+                <!-- Zemin -->
+                <rect x="0" y="160" width="560" height="45" fill="#e5e0d5" />
+                <line x1="0" y1="160" x2="560" y2="160" stroke="#2b2b2b" stroke-width="2.5" />
+                <!-- Sıra ayağı -->
+                <rect x="255" y="25" width="34" height="82" fill="#6c7a86" stroke="#2b2b2b" stroke-width="2" />
+                <!-- Bağlantı plakası -->
+                <rect x="242" y="105" width="60" height="12" fill="#4a5568" stroke="#2b2b2b" stroke-width="2" />
+                <!-- Tekerlek (tırtıklı dış halka) -->
+                <circle cx="272" cy="138" r="21" fill="#3a3a3a" stroke="#2b2b2b" stroke-width="2.5" />
+                <circle cx="272" cy="138" r="9" fill="#d6d2c4" stroke="#2b2b2b" stroke-width="2" />
+                <circle cx="272" cy="138" r="3.5" fill="#2b2b2b" />
+                <!-- Tırtık dişleri -->
+                <line x1="272" y1="114" x2="272" y2="119" stroke="#ffd166" stroke-width="2.5" />
+                <line x1="272" y1="157" x2="272" y2="162" stroke="#ffd166" stroke-width="2.5" />
+                <line x1="248" y1="138" x2="253" y2="138" stroke="#ffd166" stroke-width="2.5" />
+                <line x1="291" y1="138" x2="296" y2="138" stroke="#ffd166" stroke-width="2.5" />
+                <!-- Küçük fren mandalı -->
+                <path d="M302 114 L326 126 L320 134 L298 122 Z" fill="#d9534f" stroke="#2b2b2b" stroke-width="2" />
+                <text x="334" y="128" font-size="12.5" font-family="Arial" fill="#2b2b2b" font-weight="bold">Fren Mandalı</text>
+                <text x="135" y="142" font-size="12.5" font-family="Arial" fill="#1f4e5f" font-weight="bold">Tırtıklı Tekerlek</text>
+            </svg>
+            <div class="gorsel-alti">Sıra ayağının altına eklenen tırtıklı tekerlek ve yanındaki fren mandalı</div>
+        </div>
+
         <p><i>Not: Makette bunları karton, şişe kapağı ve pipetle göstereceğiz.</i></p>
     </div>
 
